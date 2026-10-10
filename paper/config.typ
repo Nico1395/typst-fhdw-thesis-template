@@ -1,3 +1,23 @@
+// variables
+// placed here so other pages can easily import document variables
+#let thesis = (
+  type: "Studienarbeit",
+  title: "Konzeption und prototypische Realisierung einer
+Bachelorthesis mit Typst",
+  author: "Markus Rühl",
+  student_no: 123456,
+  adress: "Musterstraße 1\n33100 Paderborn",
+  company: "Rühl's Bestes GmbH & Co. KG",
+  course: "Studiengang",
+  specialization: "Spezializsierungsbereich",
+  date: datetime.today().display("[day].[month].[year]"),
+  location: "Paderborn",
+  lecturer: "Prof. Dr. Weiß-Alles Besser"
+)
+
+
+
+// general settings
 #let settings(body) = {
   set document(title: "Wissenschaftliche Arbeit", author: "")
   set page(
@@ -35,6 +55,9 @@
   body
 }
 
+
+
+// cover page
 #let cover() = {
   set page(numbering: none, margin: (left: 2cm, right: 2cm, top: 2.5cm, bottom: 2.5cm))
   // Für die alte LaTeX-Font kann 'font: "New Computer Modern"' eingefügt werden
@@ -45,28 +68,26 @@
     #image("assets/fhdw.jpg", width: 20%)
     #v(0.7cm)
 
-    #text(weight: 700, size: 22pt)[Studienarbeit]
+    #text(weight: 700, size: 22pt)[#thesis.type]
     #v(0.5cm)
 
-    #text(weight: 500, size: 18pt)[Konzeption und prototypische Realisierung einer
-Bachelorthesis mit Typst]
+    #text(weight: 500, size: 18pt)[#thesis.title]
     #v(1.5cm)
 
     #text(weight: "bold")[Prüfer(in):]
     #v(0cm)
-    Prof. Dr. Weiß Alles Besser
+    #thesis.lecturer
     #v(1.5cm)
 
     #text(weight: "bold")[Verfasser(in):]
     #v(0cm)
-    [Vorname Nachname] #linebreak()
-    [Matrikelnummer: Matrikelnummer]
+    #thesis.author #linebreak()
+    #thesis.student_no
     #v(0.3cm)
-    [Straße und Hausnummer] #linebreak()
-    [PLZ Ort] #linebreak()
+    #thesis.adress
     #v(0.7cm)
-    [Studiengang: Studiengang] #linebreak()
-    [Spezialisierungsbereich: Spezialisierung]
+    #thesis.course #linebreak()
+    #thesis.specialization
     #v(1.5cm)
 
     #text(weight: "bold")[Eingereicht am:]
