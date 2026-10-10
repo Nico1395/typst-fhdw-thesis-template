@@ -9,14 +9,14 @@
 // frontmatter
 #cover()
 #pagebreak()
-#set page(numbering: "i", number-align: center)
+#set page(numbering: "i", number-align: right)
 #set heading(numbering: none)
 #counter(page).update(1)
 
-#include "frontmatter/gender-notice.typ"
+#include "frontmatter/gender-notice.typ" // auskommentieren oder löschen falls gegendert wird
 #pagebreak()
 
-#include "frontmatter/non-disclosure.typ"
+#include "frontmatter/non-disclosure.typ" // auskommentieren oder löschen falls nicht benötigt
 #pagebreak()
 
 = Inhaltsverzeichnis
@@ -43,7 +43,7 @@
 
 
 // sections
-#set page(numbering: "1", number-align: center)
+#set page(numbering: "1", number-align: right)
 #counter(page).update(1)
 #set heading(numbering: "1.1")
 
