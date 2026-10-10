@@ -84,6 +84,9 @@ Bachelorthesis mit Typst",
     it
   }
 
+  // formatting for code blocks
+  show raw: set text(font: "JetBrains Mono", size: 9pt)
+
   body
 }
 
