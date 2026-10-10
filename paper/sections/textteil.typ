@@ -1,6 +1,6 @@
 = Einleitung
 
-Hier beginnt der Textteil. Die Studienarbeit umfasst laut FHDW grundsätzlich 12 Seiten Textteil; bei Prüfungsart KS 60 sind es 10 Seiten. Für Praxisarbeiten sind 25, für Bachelorthesen 40 und für Masterthesen 60 Seiten vorgesehen. Eine Abweichung von ±10 % ist tolerierbar. Titelblatt, Vorspann, Anhang und Quellenverzeichnis zählen nicht zum Textumfang.
+Hier beginnt der Textteil. @beispiel2024 Die Studienarbeit umfasst laut FHDW grundsätzlich 12 Seiten Textteil; bei Prüfungsart KS 60 sind es 10 Seiten. Für Praxisarbeiten sind 25, für Bachelorthesen 40 und für Masterthesen 60 Seiten vorgesehen. Eine Abweichung von ±10 % ist tolerierbar. Titelblatt, Vorspann, Anhang und Quellenverzeichnis zählen nicht zum Textumfang.
 
 == Ausgangslage und Problemstellung
 

@@ -1,5 +1,3 @@
-// Zentrale Layout- und Deckblattfunktionen.
-// Schriften müssen lokal installiert sein. Alternative: FONT in settings ändern.
 #let settings(body) = {
   set document(title: "Wissenschaftliche Arbeit", author: "")
   set page(
@@ -8,67 +6,71 @@
     numbering: none,
     number-align: center,
   )
+  // Für die alte LaTeX-Font kann 'font: "New Computer Modern"' eingefügt werden
   set text(size: 12pt, lang: "de")
-  set par(justify: true, leading: 0.5em)  // 0.5em zusätzliches Leading entspricht bei 12 pt ungefähr 1,5-zeiligem Satz.
+  // 0.5em zusätzliches Leading entspricht bei 12 pt ungefähr 1,5-zeiligem Satz.
+  set par(justify: true, leading: 0.5em)
   set heading(numbering: "1.1")
   set footnote(numbering: "1")
+  set cite(style: "chicago-shortened-notes")
+
   show heading.where(level: 1): it => {
-    set block(above: 1.2em, below: 0.8em)
+    set block(above: 2em, below: 1em)
     set text(size: 16pt, weight: "bold")
     it
   }
+
   show heading.where(level: 2): it => {
-    set block(above: 1em, below: 0.6em)
+    set block(above: 1.8em, below: 1em)
     set text(size: 14pt, weight: "bold")
     it
   }
+
   show heading.where(level: 3): it => {
-    set block(above: 0.8em, below: 0.4em)
+    set block(above: 1.8em, below: 1em)
     set text(size: 12pt, weight: "bold")
     it
   }
+
   body
 }
 
 #let cover() = {
   set page(numbering: none, margin: (left: 2cm, right: 2cm, top: 2.5cm, bottom: 2.5cm))
-  set text(font: "Inter", size: 11pt, lang: "de")
-  set par(justify: false, leading: 0.2em)
+  // Für die alte LaTeX-Font kann 'font: "New Computer Modern"' eingefügt werden
+  set text(size: 13pt, lang: "de")
+  set par(justify: false, leading: 0.8em)
 
   align(center)[
-    #text(weight: "bold", size: 14pt)[Fachhochschule der Wirtschaft]
-    #linebreak()
-    #text(weight: "bold", size: 14pt)[FHDW]
-    #v(0.55cm)
+    #image("assets/fhdw.jpg", width: 20%)
+    #v(0.7cm)
 
-    #text(weight: "bold", size: 13pt)[Paderborn]
-    #v(1.3cm)
+    #text(weight: 700, size: 22pt)[Studienarbeit]
+    #v(0.5cm)
 
-    #text(weight: "bold", size: 13pt)[Studienarbeit / Praxisarbeit / Bachelorthesis / Masterthesis]
-    #v(1.1cm)
+    #text(weight: 500, size: 18pt)[Konzeption und prototypische Realisierung einer
+Bachelorthesis mit Typst]
+    #v(1.5cm)
 
-    #text(size: 16pt)[Titel der Arbeit]
-    #v(1.1cm)
-    
     #text(weight: "bold")[Prüfer(in):]
-    #v(0.35cm)
-    [Name Erstprüfer / Prüfer]
-    #v(1.1cm)
+    #v(0cm)
+    Prof. Dr. Weiß Alles Besser
+    #v(1.5cm)
 
     #text(weight: "bold")[Verfasser(in):]
-    #v(0.45cm)
-
+    #v(0cm)
     [Vorname Nachname] #linebreak()
+    [Matrikelnummer: Matrikelnummer]
+    #v(0.3cm)
     [Straße und Hausnummer] #linebreak()
     [PLZ Ort] #linebreak()
-    [Matrikelnummer: Matrikelnummer]
-    #v(1.1cm)
-
+    #v(0.7cm)
     [Studiengang: Studiengang] #linebreak()
     [Spezialisierungsbereich: Spezialisierung]
     #v(1.5cm)
 
-    #text(weight: "bold")[Abgabetermin:] #linebreak()
+    #text(weight: "bold")[Eingereicht am:]
+    #v(0cm)
     #datetime.today().display("[day].[month].[year]")
   ]
 }

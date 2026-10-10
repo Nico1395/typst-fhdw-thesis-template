@@ -1,4 +1,6 @@
 #import "config.typ": settings, cover
+#import "@preview/glossarium:0.5.9": make-glossary, register-glossary, print-glossary, gls, glspl
+#import "sections/abbreviations.typ": abbreviations
 
 #show: doc => settings(doc)
 
@@ -11,8 +13,20 @@
 #set heading(numbering: none)
 #counter(page).update(1)
 
+#include "sections/nda.typ"
+#pagebreak()
+
 = Inhaltsverzeichnis
 #outline(title: none, depth: 3)
+#pagebreak()
+
+= Abkürzungsverzeichnis
+#show: make-glossary
+#register-glossary(abbreviations)
+#print-glossary(
+  abbreviations,
+  deduplicate-back-references: true
+)
 #pagebreak()
 
 = Abbildungsverzeichnis
@@ -21,16 +35,6 @@
 
 = Tabellenverzeichnis
 #outline(target: figure.where(kind: table), title: none)
-#pagebreak()
-
-= Abkürzungsverzeichnis
-#table(
-  columns: (3cm, 1fr),
-  stroke: none,
-  [*Abkürzung*], [*Bedeutung*],
-  [FHDW], [Fachhochschule der Wirtschaft],
-  [XYZ], [Beispiel – vor Abgabe ersetzen oder entfernen],
-)
 #pagebreak()
 
 
@@ -51,7 +55,7 @@
 #include "sections/addendum.typ"
 #pagebreak()
 
-#bibliography("references.bib", style: "apa", title: "Literaturverzeichnis")
+#bibliography("references.bib", style: "apa", title: "Quellenverzeichnis")
 #pagebreak()
 
 #include "sections/affidavit.typ"
