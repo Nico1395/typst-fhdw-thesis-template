@@ -1,2 +1,2 @@
-= Zusammenfassung
-== Ausblick
+= Zusammenfassung <sec:summary>
+== Ausblick <sec:summary-outlook>

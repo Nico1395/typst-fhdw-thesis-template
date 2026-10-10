@@ -1,4 +1,4 @@
-= Anhang
+= Anhang <sec:addendum>
 
 == Anhang I: [Bezeichnung]
 

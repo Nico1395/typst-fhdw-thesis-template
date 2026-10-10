@@ -1,3 +1,6 @@
+#import "@preview/glossarium:0.5.9": make-glossary, register-glossary, print-glossary, gls, glspl
+#import "frontmatter/abbreviations.typ": abbreviations as abbr
+
 // variables
 #let thesis = (
   type: "Studienarbeit",
@@ -15,7 +18,6 @@ Bachelorthesis mit Typst",
   final: false, // bei finaler version auf 'true' stellen um den roten hinweis im seitenkopf zu entfernen
 )
 
-// general settings
 #let settings(body) = {
   set document(title: "Wissenschaftliche Arbeit", author: "")
   set page(
@@ -59,25 +61,25 @@ Bachelorthesis mit Typst",
 
   // für die alte LaTeX-font kann 'font: "New Computer Modern"' eingefügt werden
   set text(size: 12pt, lang: "de")
-  set par(justify: true, leading: 0.5em)
+  set par(justify: true, leading: 0.8em, spacing: 1.8em)
   set heading(numbering: "1.1")
   set footnote(numbering: "1")
   set cite(style: "chicago-shortened-notes")
 
   show heading.where(level: 1): it => {
-    set block(above: 2em, below: 1em)
+    set block(above: 2em, below: 1.4em)
     set text(size: 16pt, weight: "bold")
     it
   }
 
   show heading.where(level: 2): it => {
-    set block(above: 1.8em, below: 1em)
+    set block(above: 1.8em, below: 1.4em)
     set text(size: 14pt, weight: "bold")
     it
   }
 
   show heading.where(level: 3): it => {
-    set block(above: 1.8em, below: 1em)
+    set block(above: 1.8em, below: 1.4em)
     set text(size: 12pt, weight: "bold")
     it
   }
@@ -85,10 +87,14 @@ Bachelorthesis mit Typst",
   body
 }
 
-// cover page
+// facade for adding a section on a new page
+#let includeSection(path) = {
+  include path
+  pagebreak()
+}
+
 #let cover() = {
   set page(numbering: none, margin: (left: 2cm, right: 2cm, top: 2.5cm, bottom: 2.5cm), header: none)
-  // für die alte LaTeX-font kann 'font: "New Computer Modern"' eingefügt werden
   set text(size: 13pt, lang: "de")
   set par(justify: false, leading: 0.8em)
 
@@ -102,34 +108,76 @@ Bachelorthesis mit Typst",
     #text(weight: 500, size: 18pt)[#thesis.title]
     #v(1.5cm)
 
-    #text(weight: "bold")[Prüfer(in):]
-    #v(0cm)
+    #text(weight: "bold")[Prüfer(in):] \
     #thesis.lecturer
     #v(1.5cm)
 
-    #text(weight: "bold")[Verfasser(in):]
-    #v(0cm)
-    #thesis.author #linebreak()
+    #text(weight: "bold")[Verfasser(in):] \
+    #thesis.author \
     #thesis.student_no
     #v(0.3cm)
     #thesis.adress
     #v(0.7cm)
-    #thesis.course #linebreak()
+    #thesis.course \
     #thesis.specialization
     #v(1.5cm)
 
-    #text(weight: "bold")[Eingereicht am:]
-    #v(0cm)
+    #text(weight: "bold")[Eingereicht am:] \
     #if (thesis.final) {
       thesis.date
     } else {
       text(red)[#thesis.date (in Bearbeitung)]
     }
   ]
+
+  pagebreak()
 }
 
-// facade for adding a section on a new page
-#let includeSection(path) = {
-  include path
+#let tableofcontents() = {
+  heading("Inhaltsverzeichnis")
+
+  show outline.entry.where(
+    level: 1,
+  ): set block(spacing: 1em, above: 1.4em)
+
+  show outline.entry.where(
+    level: 2,
+  ): set block(spacing: 0.8em)
+
+  show outline.entry.where(
+    level: 3,
+  ): set block(spacing: 0.8em)
+
+  outline(title: none, depth: 3, indent: 1.8em)
+  pagebreak()
+}
+
+#let abbreviations() = {
+  heading("Abkürzungsverzeichnis")
+
+  show: make-glossary
+  register-glossary(abbr)
+  print-glossary(
+    abbr,
+    deduplicate-back-references: true
+  )
+
+  pagebreak()
+}
+
+#let illustrations() = {
+  heading("Abbildungsverzeichnis")
+  outline(target: figure.where(kind: image), title: none)
+  pagebreak()
+}
+
+#let tables() = {
+  heading("Tabellenverzeichnis")
+  outline(target: figure.where(kind: table), title: none)
+  pagebreak()
+}
+
+#let references() = {
+  bibliography("references.bib", style: "apa", title: "Quellenverzeichnis")
   pagebreak()
 }

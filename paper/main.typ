@@ -1,6 +1,4 @@
-#import "config.typ": settings, cover, includeSection
-#import "@preview/glossarium:0.5.9": make-glossary, register-glossary, print-glossary, gls, glspl
-#import "frontmatter/abbreviations.typ": abbreviations
+#import "config.typ": settings, cover, includeSection, tableofcontents, abbreviations, illustrations, tables, references
 
 #show: doc => settings(doc)
 
@@ -16,41 +14,26 @@
 // - tables
 
 #cover()
-#pagebreak()
+
 #set page(numbering: "i", number-align: right)
 #set heading(numbering: none)
 #counter(page).update(1)
 
-#include "frontmatter/gender-notice.typ" // auskommentieren oder löschen falls gegendert wird
-#pagebreak()
-
-#include "frontmatter/non-disclosure.typ" // auskommentieren oder löschen falls nicht benötigt
-#pagebreak()
-
-= Inhaltsverzeichnis
-#outline(title: none, depth: 3)
-#pagebreak()
-
-= Abkürzungsverzeichnis
-#show: make-glossary
-#register-glossary(abbreviations)
-#print-glossary(
-  abbreviations,
-  deduplicate-back-references: true
-)
-#pagebreak()
-
-= Abbildungsverzeichnis
-#outline(target: figure.where(kind: image), title: none)
-#pagebreak()
-
-= Tabellenverzeichnis
-#outline(target: figure.where(kind: table), title: none)
-#pagebreak()
+#includeSection("frontmatter/gender-notice.typ")// auskommentieren oder löschen falls gegendert wird
+#includeSection("frontmatter/non-disclosure.typ")// auskommentieren oder löschen falls nicht benötigt
+#tableofcontents()
+#abbreviations()
+#illustrations()
+#tables()
 
 
 
 // sections
+// - introduction
+// - theoretical fundamentals
+// - custom sections
+// - summary
+
 #set page(numbering: "1", number-align: right)
 #counter(page).update(1)
 #set heading(numbering: "1.1")
@@ -68,10 +51,7 @@
 
 #set heading(numbering: none)
 
-#include "backmatter/addendum.typ"
-#pagebreak()
-
-#bibliography("references.bib", style: "apa", title: "Quellenverzeichnis")
-#pagebreak()
+#includeSection("backmatter/addendum.typ")
+#references()
 
 #include "backmatter/affidavit.typ"
