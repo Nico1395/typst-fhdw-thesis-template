@@ -15,8 +15,6 @@ Bachelorthesis mit Typst",
   final: false, // bei finaler version auf 'true' stellen um den roten hinweis im seitenkopf zu entfernen
 )
 
-
-
 // general settings
 #let settings(body) = {
   set document(title: "Wissenschaftliche Arbeit", author: "")
@@ -47,7 +45,7 @@ Bachelorthesis mit Typst",
           align: (left, right),
 
           if (thesis.final == false) {
-            text(red, size: 11pt, [Stand: #datetime.today().display("[day].[month].[year]")])
+            text(red, size: 11pt, [Stand: #datetime.today().display("[day].[month].[year]") (in Bearbeitung)])
           },
 
           if chapter != none {
@@ -87,8 +85,6 @@ Bachelorthesis mit Typst",
   body
 }
 
-
-
 // cover page
 #let cover() = {
   set page(numbering: none, margin: (left: 2cm, right: 2cm, top: 2.5cm, bottom: 2.5cm), header: none)
@@ -124,6 +120,16 @@ Bachelorthesis mit Typst",
 
     #text(weight: "bold")[Eingereicht am:]
     #v(0cm)
-    #thesis.date
+    #if (thesis.final) {
+      thesis.date
+    } else {
+      text(red)[#thesis.date (in Bearbeitung)]
+    }
   ]
+}
+
+// facade for adding a section on a new page
+#let includeSection(path) = {
+  include path
+  pagebreak()
 }

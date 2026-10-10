@@ -1,4 +1,4 @@
-#import "config.typ": settings, cover
+#import "config.typ": settings, cover, includeSection
 #import "@preview/glossarium:0.5.9": make-glossary, register-glossary, print-glossary, gls, glspl
 #import "frontmatter/abbreviations.typ": abbreviations
 
@@ -7,6 +7,14 @@
 
 
 // frontmatter
+// - cover
+// - gender notice (if needed)
+// - non-disclosure (if needed)
+// - table of contents
+// - abbreviations
+// - images/illustrations
+// - tables
+
 #cover()
 #pagebreak()
 #set page(numbering: "i", number-align: right)
@@ -47,12 +55,17 @@
 #counter(page).update(1)
 #set heading(numbering: "1.1")
 
-#include "sections/introduction.typ"
-#pagebreak()
+#includeSection("sections/introduction.typ")
+#includeSection("sections/fundamentals.typ")
+#includeSection("sections/summary.typ")
 
 
 
-// frontmatter
+// backmatter
+// - addendum
+// - references
+// - affidavit
+
 #set heading(numbering: none)
 
 #include "backmatter/addendum.typ"
