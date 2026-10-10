@@ -8,4 +8,5 @@ Hiermit erkläre ich, dass ich die vorliegende Studienarbeit selbständig angefe
 #thesis.location, #thesis.date
 #v(1cm)
 
-Unterschrift: // Unterschrift einfügen
+Unterschrift
+// Unterschrift einfügen
