@@ -1,1 +1,1 @@
-# typst-fhdw-thesis-template
+# Template-Repository für wissenschaftliche Studienarbeiten an der FHDW

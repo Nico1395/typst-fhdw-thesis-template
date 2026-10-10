@@ -1,6 +1,6 @@
 #import "config.typ": settings, cover
 #import "@preview/glossarium:0.5.9": make-glossary, register-glossary, print-glossary, gls, glspl
-#import "backmatter/abbreviations.typ": abbreviations
+#import "frontmatter/abbreviations.typ": abbreviations
 
 #show: doc => settings(doc)
 
@@ -13,7 +13,10 @@
 #set heading(numbering: none)
 #counter(page).update(1)
 
-#include "backmatter/non-disclosure.typ"
+#include "frontmatter/gender-notice.typ"
+#pagebreak()
+
+#include "frontmatter/non-disclosure.typ"
 #pagebreak()
 
 = Inhaltsverzeichnis
@@ -49,13 +52,13 @@
 
 
 
-// backmatter
+// frontmatter
 #set heading(numbering: none)
 
-#include "frontmatter/addendum.typ"
+#include "backmatter/addendum.typ"
 #pagebreak()
 
 #bibliography("references.bib", style: "apa", title: "Quellenverzeichnis")
 #pagebreak()
 
-#include "frontmatter/affidavit.typ"
+#include "backmatter/affidavit.typ"

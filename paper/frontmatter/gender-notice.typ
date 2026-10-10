@@ -1,0 +1,5 @@
+// src: https://www.scribbr.de/hausarbeit/gender-hinweis-hausarbeit-vorlage/
+
+= Gender-Hinweis
+
+Zur besseren Lesbarkeit wird in dieser Hausarbeit das generische Maskulinum verwendet. Die in dieser Arbeit verwendeten Personenbezeichnungen beziehen sich – sofern nicht anders kenntlich gemacht – auf alle Geschlechter.
