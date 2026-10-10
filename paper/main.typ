@@ -13,7 +13,7 @@
 #set heading(numbering: none)
 #counter(page).update(1)
 
-#include "sections/nda.typ"
+#include "sections/non-disclosure.typ"
 #pagebreak()
 
 = Inhaltsverzeichnis
