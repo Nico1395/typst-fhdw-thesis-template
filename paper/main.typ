@@ -1,3 +1,4 @@
+#import "vars.typ": configs
 #import "config.typ": settings, cover, includeSection, tableofcontents, abbreviations, illustrations, tables, references
 
 #show: doc => settings(doc)
@@ -19,8 +20,14 @@
 #set heading(numbering: none)
 #counter(page).update(1)
 
-#includeSection("frontmatter/gender-notice.typ")// auskommentieren oder löschen falls gegendert wird
-#includeSection("frontmatter/non-disclosure.typ")// auskommentieren oder löschen falls nicht benötigt
+#if (configs.usegendernotice == true) {
+  includeSection("frontmatter/gender-notice.typ")// auskommentieren oder löschen falls gegendert wird
+}
+
+#if (configs.usecompany == true) {
+  includeSection("frontmatter/non-disclosure.typ")// auskommentieren oder löschen falls nicht benötigt
+}
+
 #tableofcontents()
 #abbreviations()
 #illustrations()

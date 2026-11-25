@@ -1,22 +1,6 @@
+#import "vars.typ": vars, configs
 #import "@preview/glossarium:0.5.9": make-glossary, register-glossary, print-glossary, gls, glspl
-#import "frontmatter/abbreviations.typ": abbreviations as abbr
-
-// variables
-#let thesis = (
-  type: "Studienarbeit",
-  title: "Konzeption und prototypische Realisierung einer
-Bachelorthesis mit Typst",
-  author: "Markus Rühl",
-  student_no: 123456,
-  adress: "Musterstraße 1\n33100 Paderborn",
-  company: "Rühl's Bestes GmbH & Co. KG",
-  course: "Studiengang",
-  specialization: "Spezializsierungsbereich",
-  date: datetime.today().display("[day].[month].[year]"),
-  location: "Paderborn",
-  lecturer: "Prof. Dr. Weiß-Alles Besser",
-  final: false, // bei finaler version auf 'true' stellen um den roten hinweis im seitenkopf zu entfernen
-)
+#import "abbreviations.typ": abbreviations as abbr
 
 #let settings(body) = {
   set document(title: "Wissenschaftliche Arbeit", author: "")
@@ -46,7 +30,7 @@ Bachelorthesis mit Typst",
           columns: (1fr, auto),
           align: (left, right),
 
-          if (thesis.final == false) {
+          if (configs.final == false) {
             text(red, size: 11pt, [Stand: #datetime.today().display("[day].[month].[year]") (in Bearbeitung)])
           },
 
@@ -105,31 +89,31 @@ Bachelorthesis mit Typst",
     #image("assets/fhdw.jpg", width: 20%)
     #v(0.7cm)
 
-    #text(weight: 700, size: 22pt)[#thesis.type]
+    #text(weight: 700, size: 22pt)[#vars.type]
     #v(0.5cm)
 
-    #text(weight: 500, size: 18pt)[#thesis.title]
+    #text(weight: 500, size: 18pt)[#vars.title]
     #v(1.5cm)
 
     #text(weight: "bold")[Prüfer(in):] \
-    #thesis.lecturer
+    #vars.lecturer
     #v(1.5cm)
 
     #text(weight: "bold")[Verfasser(in):] \
-    #thesis.author \
-    #thesis.student_no
+    #vars.author \
+    #vars.student_no
     #v(0.3cm)
-    #thesis.adress
+    #vars.adress
     #v(0.7cm)
-    #thesis.course \
-    #thesis.specialization
+    #vars.course \
+    #vars.specialization
     #v(1.5cm)
 
     #text(weight: "bold")[Eingereicht am:] \
-    #if (thesis.final) {
-      thesis.date
+    #if (configs.final) {
+      vars.date
     } else {
-      text(red)[#thesis.date (in Bearbeitung)]
+      text(red)[#vars.date (in Bearbeitung)]
     }
   ]
 
