@@ -17,6 +17,20 @@
   figure(figure-body, gap: gap, ..args)
 }
 
+#let citeSource(key, pages: none, inline: false) = {
+  let citation = if pages == none {
+    cite(key)
+  } else {
+    cite(key, supplement: [#pages])
+  }
+
+  if inline {
+    citation
+  } else {
+    footnote(citation)
+  }
+}
+
 #let formatFigureCaption(it) = {
   set align(left)
   set text(size: 11pt)

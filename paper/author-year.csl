@@ -8,7 +8,7 @@
   <citation>
     <layout delimiter="; ">
       <names variable="author">
-        <name and="text" delimiter=", " delimiter-precedes-last="never"/>
+        <name form="short" and="text" delimiter=", " delimiter-precedes-last="never"/>
         <substitute>
           <names variable="editor"/>
           <names variable="translator"/>
@@ -18,6 +18,9 @@
       <date variable="issued" prefix=" (" suffix=")">
         <date-part name="year"/>
       </date>
+      <group prefix=", " suffix="">
+        <text variable="locator" prefix="S. "/>
+      </group>
     </layout>
   </citation>
   <bibliography>
