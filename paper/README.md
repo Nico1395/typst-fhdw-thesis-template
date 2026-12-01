@@ -5,7 +5,7 @@
 The following is a brief guide for working on the student thesis.
 
 ## Requirements
-- No (!), separate compiler is needed, unlike with LaTeX.
+- No local compiler is needed, unlike with LaTeX.
 - A Typst editor, such as:
   - _Visual Studio Code_ (or an alternative) with the [_Tinymist Typst_](https://marketplace.visualstudio.com/items?itemName=myriad-dreamin.tinymist) extension
   - [_Typesetter_](https://codeberg.org/haydn/typesetter) for GNOME
