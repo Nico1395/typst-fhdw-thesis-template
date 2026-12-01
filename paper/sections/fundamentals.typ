@@ -15,7 +15,7 @@ Formelm werden mit einer Typst spezifischen Syntax geschrieben (#link("https://t
 $ f(x) = m dot x + b $
 
 == Abkürzungen und Glossar
-Abkürzungen werden in der `abbreviations.typ` eingepflegt. Anschließend können diese mit @ verwendet werden.
+Abkürzungen werden in der `abbreviations.typ` eingepflegt. Anschließend können diese mit @ACRO verwendet werden.
 
 == Labels und Querverweise
 Querverweise verlinken in einem Text auf Kapitel, Bilder, Tabellen und andere. Damit auf eine Resource oder Kapitel verwiesen werden kann, muss ein Label definiert werden. So kann z.B. auf @sec:fundamentals oder @tab:table verwiesen werden.

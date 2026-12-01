@@ -104,6 +104,10 @@
   } 
   show: codly.theme("clean")
 
+  // glossar mit glossarium
+  show: make-glossary
+  register-glossary(abbr)
+
   body
 }
 
@@ -176,9 +180,6 @@
 
 #let abbreviations() = {
   heading("Abkürzungsverzeichnis")
-
-  show: make-glossary
-  register-glossary(abbr)
   print-glossary(
     abbr,
     deduplicate-back-references: true

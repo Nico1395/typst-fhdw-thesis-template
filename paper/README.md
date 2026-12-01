@@ -50,7 +50,7 @@ Elementen eines Dokuments können Labels angehangen werden. Bei einer Überschri
 Quellen werden wie bei LaTeX auch in der `references.bib` abgelegt. Diese Quellen werden automatisch eingelesen. In einem Text können sie mit `@name-der-quelle` referenziert werden. Quellen werden nur im Quellenverzeichnis aufgelistet, wenn sie im Text verwiesen wurden.
 
 ### Abkürzungen
-Abkürzungen werden in die `/frontmatter/abbreviations.typ` eingepflegt. Dort ist bereits ein Beispiel einprogrammiert. Das Muster sollte so ziemlich selbsterklärend sein. Wie auch Labels und Querverweise lassen sich Äbkürzungen mit `@key-der-abkürzung` abrufen.
+Abkürzungen werden in die `/abbreviations.typ` eingepflegt. Dort ist bereits ein Beispiel einprogrammiert. Das Muster sollte selbsterklärend sein. Abkürzungen lassen sich mit `@key-der-abkürzung` oder `#gls("key-der-abkürzung")` verwenden.
 
 ### Einfügen von Seiten
 Seiten sollten an der richtigen Stelle
