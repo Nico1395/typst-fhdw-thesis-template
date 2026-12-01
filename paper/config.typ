@@ -39,7 +39,7 @@
 }
 
 #let settings(body) = {
-  set document(title: vars.title, author: vars.author, date: vars.date)
+  set document(title: vars.title, author: vars.author, date: datetime.today())
   set page(
     paper: "a4",
     margin: (left: 4cm, right: 2cm, top: 3.2cm, bottom: 2.5cm),
