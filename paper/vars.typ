@@ -11,6 +11,7 @@ Bachelorthesis mit Typst",
   date: datetime.today().display("[day].[month].[year]"),
   location: "Paderborn",
   lecturer: "Prof. Dr. Weiß-Alles Besser",
+  language: "de",
 )
 
 #let configs = (

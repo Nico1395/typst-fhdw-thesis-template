@@ -8,5 +8,7 @@ Hiermit erkläre ich, dass ich die vorliegende Studienarbeit selbständig angefe
 #vars.location, #vars.date
 #v(1cm)
 
-Unterschrift
-// Unterschrift einfügen
+// insert autograph
+
+#line(length: 50%, stroke: 0.6pt)
+#vars.author

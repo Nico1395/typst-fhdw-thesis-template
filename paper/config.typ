@@ -66,7 +66,7 @@
   )
 
   // für die alte LaTeX-font kann 'font: "New Computer Modern"' eingefügt werden
-  set text(size: 12pt, lang: "de")
+  set text(size: 12pt, lang: vars.language)
   set par(justify: true, leading: 0.8em, spacing: 1.8em)
   set heading(numbering: "1.1")
   set footnote(numbering: "1")
@@ -90,18 +90,8 @@
     it
   }
 
-  // formatierung von bildern
-  show figure.where(kind: image): it => {
-    set figure.caption(position: top)
-    show figure.caption: it2 => {
-      // set block(width: 100%)  // damit das bild zentriert wird, gleichzeitig aber die caption linksbündig sein kann
-      formatFigureCaption(it2)
-    }
-    it
-  } 
-
-  // formatierung von tabellen
-  show figure.where(kind: table): it => {
+  // formatierung von captions (figures, tables, listings)
+  show figure: it => {
     set figure.caption(position: top)
     show figure.caption: it2 => {
       formatFigureCaption(it2)
@@ -111,16 +101,9 @@
 
   // formatierung von raws (code) mit codly
   show raw: set text(font: "JetBrains Mono", size: 9pt)
-  show figure.where(kind: raw): it => {
-    set figure.caption(position: top)
-    show figure.caption: it2 => {
-      formatFigureCaption(it2)
-    }
-    it
-  } 
   show: codly.theme("clean")
 
-  // glossar mit glossarium
+  // darstellen des glossars/abkürzungsverzeichnisses mit glossarium
   show: make-glossary
   register-glossary(abbr)
 
@@ -135,7 +118,7 @@
 
 #let cover() = {
   set page(numbering: none, margin: (left: 2cm, right: 2cm, top: 2.5cm, bottom: 2.5cm), header: none)
-  set text(size: 13pt, lang: "de")
+  set text(size: 13pt)
   set par(justify: false, leading: 0.8em)
 
   align(center)[
