@@ -44,7 +44,7 @@
     paper: "a4",
     margin: (left: 4cm, right: 2cm, top: 3.2cm, bottom: 2.5cm),
     number-align: right,
-    header-ascent: 0.7cm, // 3.5cm - 1cm = 2.5cm wie laut formatvorlage gewünscht
+    header-ascent: 0.7cm, // 3.5cm - 1cm = 2.5cm as required by the format template
     header: context {
       let page-no = here().page()
       let selector-chapter = heading.where(level: 1)
@@ -79,7 +79,7 @@
     },
   )
 
-  // für die alte LaTeX-font kann 'font: "New Computer Modern"' eingefügt werden
+  // for the old LaTeX font, 'font: "New Computer Modern"' can be added
   set text(size: 12pt, lang: vars.language)
   set par(justify: true, leading: 0.8em, spacing: 1.8em)
   set heading(numbering: "1.1")
@@ -104,7 +104,7 @@
     it
   }
 
-  // formatierung von captions (figures, tables, listings)
+  // formatting for captions (figures, tables, listings)
   show figure: it => {
     set figure.caption(position: top)
     show figure.caption: it2 => {
@@ -113,18 +113,18 @@
     it
   } 
 
-  // formatierung von raws (code) mit codly
+  // formatting of raw code with codly
   show raw: set text(font: "JetBrains Mono", size: 9pt)
   show: codly.theme("clean")
 
-  // darstellen des glossars/abkürzungsverzeichnisses mit glossarium
+  // render the glossary and abbreviation directory with glossarium
   show: make-glossary
   register-glossary(abbr)
 
   body
 }
 
-// fassade für das hinzufügen von kapitel, die in einer eigenen datei liegen
+// facade for adding chapters located in a separate file
 #let includeSection(path) = {
   include path
   pagebreak()

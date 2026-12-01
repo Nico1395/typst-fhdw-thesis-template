@@ -21,11 +21,11 @@
 #counter(page).update(1)
 
 #if (configs.usegendernotice == true) {
-  includeSection("frontmatter/gender-notice.typ")// auskommentieren oder löschen falls gegendert wird
+  includeSection("frontmatter/gender-notice.typ")// comment out or delete if gender-neutral language is used
 }
 
 #if (configs.usecompany == true) {
-  includeSection("frontmatter/non-disclosure.typ")// auskommentieren oder löschen falls nicht benötigt
+  includeSection("frontmatter/non-disclosure.typ")// comment out or delete if not needed
 }
 
 #tableofcontents()

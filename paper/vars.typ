@@ -5,7 +5,7 @@ Bachelorthesis mit Typst",
   author: "Markus Rühl",
   student_no: 123456,
   adress: "Musterstraße 1\n33100 Paderborn",
-  company: "Rühl's Bestes GmbH & Co. KG", // hat keinen effekt wenn 'configs.usecompany: false'
+  company: "Rühl's Bestes GmbH & Co. KG", // has no effect when 'configs.usecompany: false'
   course: "Studiengang",
   specialization: "Spezializsierungsbereich",
   date: datetime.today().display("[day].[month].[year]"),
@@ -15,12 +15,12 @@ Bachelorthesis mit Typst",
 )
 
 #let configs = (
-  // auf 'false' stellen falls gegendert wird, dann verschwindet die hinweis-seite
+  // set to 'false' if gender-neutral language is used; this removes the notice page
   usegendernotice: true,
 
-  // auf 'true' stellen falls die arbeit für ein partnerunternehmen gemacht wird
+  // set to 'true' if the thesis is written for a partner company
   usecompany: false,
 
-  // bei finaler version auf 'true' stellen um den roten hinweis im seitenkopf zu entfernen
+  // set to 'true' in the final version to remove the red notice in the page header
   final: false,
 )
