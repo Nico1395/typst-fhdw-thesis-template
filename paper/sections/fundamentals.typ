@@ -1,4 +1,5 @@
 #import "@preview/codly:2.0.0" as codly
+#import "../config.typ": sourceFigure
 
 = Theoretische Grundlagen <sec:fundamentals>
 Dieses Kapitel beschäftigt sich mit ein paar der Grundlagen von Typst, sowie dem Zitieren, Querverweise sowie Figures.
@@ -21,18 +22,19 @@ Abkürzungen werden in der `abbreviations.typ` eingepflegt. Anschließend könne
 Querverweise verlinken in einem Text auf Kapitel, Bilder, Tabellen und andere. Damit auf eine Resource oder Kapitel verwiesen werden kann, muss ein Label definiert werden. So kann z.B. auf @sec:fundamentals oder @tab:table verwiesen werden.
 
 == Figures
-Inhalte wie Bilder, Tabellen oder Codeblöcke werden in der Regel in einer `#figure(...)` plaziert. Eine `#figure(...)` erlaubt es Titel, Nummerierung und ein Eintragen in entsprechende Verzeichnisse sowie Labels für Querverweise zu verwenden.
+Inhalte wie Bilder, Tabellen oder Codeblöcke werden in der Regel in einer `#figure(...)` plaziert. Eine `#figure(...)` erlaubt es Titel, Nummerierung und ein Eintragen in entsprechende Verzeichnisse sowie Labels für Querverweise zu verwenden. Mit der Custom-Funktion `#sourceFigure(...)` kann optional eine Quellenangabe ergänzt werden, die unter dem Inhalt und linksbündig wie die Caption erscheint.
 
 === Bilder
 
-#figure(
-  image("../assets/fhdw.jpg"),
-  caption: "Logo der FHDW"
+#sourceFigure(
+  image("../assets/fhdw.jpg", width: 8cm),
+  caption: "Logo der FHDW",
+  source: "FHDW"
 ) <fig:fhdw-logo>
 
 === Tabellen
 
-#figure(
+#sourceFigure(
   table(
     columns: (1fr, auto, auto),
     inset: 10pt,
@@ -50,12 +52,13 @@ Inhalte wie Bilder, Tabellen oder Codeblöcke werden in der Regel in einer `#fig
     [$a$: edge length]
   ),
   caption: "Das ist eine Tabelle",
+  source: "Eigene Darstellung",
 ) <tab:table>
 
 === Codeblöcke
 Codeblöcke/Listings werden mit dem Paket `codly` geschrieben. `codly` macht es einfacher Code in einem Listing zu schreiben. Mehr dazu #link("https://typst.app/universe/package/codly/")[_hier (click)_].
 
-#figure(
+#sourceFigure(
   codly.new(
     ```cs
     internal sealed class Program
@@ -67,10 +70,5 @@ Codeblöcke/Listings werden mit dem Paket `codly` geschrieben. `codly` macht es 
     }
     ```),
   caption: "Hello World in C#",
+  source: "Eigener Quellcode",
 ) <lst:hello-world>
-
-
-
-// TODO
-// - quellen an figures
-// - caption an bildern

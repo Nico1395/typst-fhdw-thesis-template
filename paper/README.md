@@ -57,6 +57,14 @@ Seiten sollten an der richtigen Stelle
 
 ### Einfügen von Bildern
 
+Mit `sourceFigure(...)` kann eine Figure um eine Quellenangabe unterhalb des Inhalts ergänzt werden. Dafür am Anfang der jeweiligen Kapiteldatei den Wrapper importieren:
+
+```
+#import "../config.typ": sourceFigure
+```
+
+Die optionale Quellenangabe wird über `source:` gesetzt. Beispiele finden sich in `sections/fundamentals.typ`; `figure(...)` bleibt die eingebaute Typst-Funktion.
+
 ### Erstellen von Tabellen
 
 ### Erstellen von Codeblöcken

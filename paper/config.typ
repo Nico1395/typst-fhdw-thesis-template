@@ -3,6 +3,20 @@
 #import "@preview/codly:2.0.0" as codly
 #import "abbreviations.typ": abbreviations as abbr
 
+#let sourceFigure(body, source: none, ..args) = {
+  let gap = 0.65em
+  let figure-body = if source == none {
+    body
+  } else {
+    stack(
+      spacing: gap,
+      body,
+      align(left)[#text(size: 11pt)[Quelle: #source]],
+    )
+  }
+  figure(figure-body, gap: gap, ..args)
+}
+
 #let settings(body) = {
   set document(title: "Wissenschaftliche Arbeit", author: "")
   set page(
@@ -73,7 +87,7 @@
   show figure.where(kind: image): it => {
     set figure.caption(position: top)
     show figure.caption: it2 => {
-      set block(width: 100%)  // damit das bild zentriert wird, gleichzeitig aber die caption linksbündig sein kann
+      // set block(width: 100%)  // damit das bild zentriert wird, gleichzeitig aber die caption linksbündig sein kann
       set align(left)
       set text(weight: "bold", size: 11pt)
       it2
@@ -112,7 +126,7 @@
   body
 }
 
-// facade for adding a section on a new page
+// fassade für das hinzufügen von kapitel, die in einer eigenen datei liegen
 #let includeSection(path) = {
   include path
   pagebreak()
