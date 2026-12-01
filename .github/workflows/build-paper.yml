@@ -1,25 +1,25 @@
-# name: Build Paper
+name: Build Paper
 
-# on:
-#   push:
-#     branches: [ master ]
-#   pull_request:
-#     branches: [ master ]
+on:
+  push:
+    branches: [ master ]
+  pull_request:
+    branches: [ master ]
 
-# jobs:
-#   build_typst:
-#     runs-on: ubuntu-latest
-#     steps:
-#       - uses: actions/checkout@v5
-#       - name: Set up Typst
-#         uses: typst-community/setup-typst@v4
-#         with:
-#           typst-version: 0.15.1
-#       - name: Compile Typst document
-#         working-directory: paper
-#         run: typst compile main.typ
-#       - uses: actions/upload-artifact@v4
-#         with:
-#           name: main.pdf
-#           path: paper/main.pdf
-#           overwrite: true
+jobs:
+  build_typst:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Set up Typst
+        uses: typst-community/setup-typst@v4
+        with:
+          typst-version: 0.15.1
+      - name: Compile Typst document
+        working-directory: paper
+        run: typst compile main.typ
+      - uses: actions/upload-artifact@v4
+        with:
+          name: main.pdf
+          path: paper/main.pdf
+          overwrite: true
