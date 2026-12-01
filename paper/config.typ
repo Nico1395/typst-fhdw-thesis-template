@@ -17,6 +17,13 @@
   figure(figure-body, gap: gap, ..args)
 }
 
+#let formatFigureCaption(it) = {
+  set align(left)
+  set text(size: 11pt)
+  text(weight: "bold")[#it.supplement #it.counter.display(it.numbering)#it.separator]
+  it.body
+}
+
 #let settings(body) = {
   set document(title: "Wissenschaftliche Arbeit", author: "")
   set page(
@@ -88,9 +95,7 @@
     set figure.caption(position: top)
     show figure.caption: it2 => {
       // set block(width: 100%)  // damit das bild zentriert wird, gleichzeitig aber die caption linksbündig sein kann
-      set align(left)
-      set text(weight: "bold", size: 11pt)
-      it2
+      formatFigureCaption(it2)
     }
     it
   } 
@@ -99,9 +104,7 @@
   show figure.where(kind: table): it => {
     set figure.caption(position: top)
     show figure.caption: it2 => {
-      set align(left)
-      set text(weight: "bold", size: 11pt)
-      it2
+      formatFigureCaption(it2)
     }
     it
   } 
@@ -111,9 +114,7 @@
   show figure.where(kind: raw): it => {
     set figure.caption(position: top)
     show figure.caption: it2 => {
-      set align(left)
-      set text(weight: "bold", size: 11pt)
-      it2
+      formatFigureCaption(it2)
     }
     it
   } 
