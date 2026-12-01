@@ -1,12 +1,12 @@
 #let abbreviations = (
   (
     key: "ACRO",
-    short: "acro",
+    short: "Acro",
     long: "Acronym",
   ),
     (
     key: "ACRO2",
-    short: "acro2",
-    long: "Acronym2",
+    short: "Acro 2",
+    long: "Acronym 2",
   ),
 )

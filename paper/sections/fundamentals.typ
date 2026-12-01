@@ -74,4 +74,3 @@ Codeblöcke/Listings werden mit dem Paket `codly` geschrieben. `codly` macht es 
 // TODO
 // - quellen an figures
 // - caption an bildern
-// - abkürzungen

@@ -73,6 +73,7 @@
   show figure.where(kind: image): it => {
     set figure.caption(position: top)
     show figure.caption: it2 => {
+      set block(width: 100%)  // damit das bild zentriert wird, gleichzeitig aber die caption linksbündig sein kann
       set align(left)
       set text(weight: "bold", size: 11pt)
       it2
