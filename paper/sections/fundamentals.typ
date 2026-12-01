@@ -5,7 +5,7 @@
 Dieses Kapitel beschäftigt sich mit ein paar der Grundlagen von Typst, sowie dem Zitieren, Querverweise sowie Figures.
 
 == Zitieren
-Quellen werden wie durch _LaTeX_ gewohnt in eine `.bib` abgelegt. Diese ist bereits angelegt und eingebunden. Ist eine Quelle im _BibTeX_-Format eingefügt, so kann sie mit @Fuller2011, @Meier2010, @Maslennikov2011, oder @Hocking2011a verwiesen werden. Es wird eine Fußnote mit dem Quellenverweis erstellt.
+Quellen werden wie durch _LaTeX_ gewohnt in eine `.bib` abgelegt. Diese ist bereits angelegt und eingebunden. Ist eine Quelle im _BibTeX_-Format eingefügt, so kann sie mit @Fuller2011, @Meier2010, @Maslennikov2011 oder @Hocking2011a verwiesen werden. Die Zitate erscheinen als Autor-Jahr-Verweis, beispielsweise `Meier (2010)`.
 
 == Fußnoten
 Muss eine Fußnote erstellt werden, so kann dies mit #footnote([Dies ist eine Fußnote mit beliebiegen Inhalten, sowie `Code`, $n$ oder anderem.]) gemacht werden.

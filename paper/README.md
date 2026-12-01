@@ -47,7 +47,7 @@ Text wird einfach in eine beliebige `.typ` an die richtige Stelle geschrieben. �
 Elementen eines Dokuments können Labels angehangen werden. Bei einer Überschrift sieht das beispielsweise so aus: `= Einleitung <sec:introduction>`. Auf diese kann im Text mit `@name-des-labels` beliebig verwiesen werden.
 
 ### Quellen
-Quellen werden wie bei LaTeX auch in der `references.bib` abgelegt. Diese Quellen werden automatisch eingelesen. In einem Text können sie mit `@name-der-quelle` referenziert werden. Quellen werden nur im Quellenverzeichnis aufgelistet, wenn sie im Text verwiesen wurden.
+Quellen werden wie bei LaTeX auch in der `references.bib` abgelegt. Diese Quellen werden automatisch eingelesen. In einem Text können sie mit `@name-der-quelle` referenziert werden. Der Zitatstil `author-year.csl` formatiert Verweise im Dokument als Autor-Jahr, zum Beispiel `Meier (2010)`. Quellen werden nur im Quellenverzeichnis aufgelistet, wenn sie im Text verwiesen wurden.
 
 ### Abkürzungen
 Abkürzungen werden in die `/abbreviations.typ` eingepflegt. Dort ist bereits ein Beispiel einprogrammiert. Das Muster sollte selbsterklärend sein. Abkürzungen lassen sich mit `@key-der-abkürzung` oder `#gls("key-der-abkürzung")` verwenden.

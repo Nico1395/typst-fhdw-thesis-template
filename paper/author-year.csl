@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" version="1.0" class="in-text" default-locale="de-DE">
+  <info>
+    <title>FHDW Author-Year</title>
+    <id>https://example.org/fhdw/author-year</id>
+    <updated>2026-12-01T12:25:21+01:00</updated>
+  </info>
+  <citation>
+    <layout delimiter="; ">
+      <names variable="author">
+        <name and="text" delimiter=", " delimiter-precedes-last="never"/>
+        <substitute>
+          <names variable="editor"/>
+          <names variable="translator"/>
+          <text variable="title"/>
+        </substitute>
+      </names>
+      <date variable="issued" prefix=" (" suffix=")">
+        <date-part name="year"/>
+      </date>
+    </layout>
+  </citation>
+  <bibliography>
+    <layout suffix=".">
+      <names variable="author" suffix=". ">
+        <name name-as-sort-order="all" sort-separator=", " and="text"/>
+        <substitute>
+          <names variable="editor"/>
+          <names variable="translator"/>
+          <text variable="title"/>
+        </substitute>
+      </names>
+      <date variable="issued" prefix="(" suffix="). ">
+        <date-part name="year"/>
+      </date>
+      <text variable="title" suffix=". " font-style="italic"/>
+      <text variable="container-title" suffix=". " font-style="italic"/>
+      <text variable="publisher" suffix=". "/>
+      <text variable="volume"/>
+      <text variable="issue" prefix="(" suffix=")"/>
+      <text variable="page" prefix=", "/>
+    </layout>
+  </bibliography>
+</style>

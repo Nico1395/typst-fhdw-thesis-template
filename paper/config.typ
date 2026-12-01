@@ -70,7 +70,7 @@
   set par(justify: true, leading: 0.8em, spacing: 1.8em)
   set heading(numbering: "1.1")
   set footnote(numbering: "1")
-  set cite(style: "chicago-shortened-notes")
+  set cite(style: "author-year.csl")
 
   show heading.where(level: 1): it => {
     set block(above: 2em, below: 1.4em)
