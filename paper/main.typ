@@ -1,5 +1,5 @@
 #import "vars.typ": configs
-#import "config.typ": settings, cover, includeSection, tableofcontents, abbreviations, illustrations, tables, references
+#import "config.typ": settings, cover, includeSection, tableofcontents, abbreviations, illustrations, tables, references, listings
 
 #show: doc => settings(doc)
 
@@ -16,7 +16,7 @@
 
 #cover()
 
-#set page(numbering: "i", number-align: right)
+#set page(numbering: "I", number-align: right)
 #set heading(numbering: none)
 #counter(page).update(1)
 
@@ -32,6 +32,7 @@
 #abbreviations()
 #illustrations()
 #tables()
+#listings()
 
 
 

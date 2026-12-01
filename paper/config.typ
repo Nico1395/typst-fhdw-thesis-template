@@ -1,5 +1,6 @@
 #import "vars.typ": vars, configs
 #import "@preview/glossarium:0.5.9": make-glossary, register-glossary, print-glossary, gls, glspl
+#import "@preview/codly:2.0.0" as codly
 #import "abbreviations.typ": abbreviations as abbr
 
 #let settings(body) = {
@@ -68,8 +69,40 @@
     it
   }
 
-  // formatting for code blocks
+  // formatierung von bildern
+  show figure.where(kind: image): it => {
+    set figure.caption(position: top)
+    show figure.caption: it2 => {
+      set align(left)
+      set text(weight: "bold", size: 11pt)
+      it2
+    }
+    it
+  } 
+
+  // formatierung von tabellen
+  show figure.where(kind: table): it => {
+    set figure.caption(position: top)
+    show figure.caption: it2 => {
+      set align(left)
+      set text(weight: "bold", size: 11pt)
+      it2
+    }
+    it
+  } 
+
+  // formatierung von raws (code) mit codly
   show raw: set text(font: "JetBrains Mono", size: 9pt)
+  show figure.where(kind: raw): it => {
+    set figure.caption(position: top)
+    show figure.caption: it2 => {
+      set align(left)
+      set text(weight: "bold", size: 11pt)
+      it2
+    }
+    it
+  } 
+  show: codly.theme("clean")
 
   body
 }
@@ -123,9 +156,11 @@
 #let tableofcontents() = {
   heading("Inhaltsverzeichnis")
 
-  show outline.entry.where(
-    level: 1,
-  ): set block(spacing: 1em, above: 1.4em)
+  show outline.entry.where(level: 1): it => {
+    set block(spacing: 1em, above: 1.4em)
+    set text(weight: "bold")
+    it
+  }
 
   show outline.entry.where(
     level: 2,
@@ -161,6 +196,12 @@
 #let tables() = {
   heading("Tabellenverzeichnis")
   outline(target: figure.where(kind: table), title: none)
+  pagebreak()
+}
+
+#let listings() = {
+  heading("Listingverzeichnis")
+  outline(target: figure.where(kind: raw), title: none)
   pagebreak()
 }
 
