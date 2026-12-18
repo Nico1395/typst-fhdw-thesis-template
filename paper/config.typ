@@ -11,7 +11,7 @@
     stack(
       spacing: gap,
       body,
-      align(left)[#text(size: 11pt)[Quelle: #source]],
+      align(left)[#text(size: 10pt)[Quelle: #source]],
     )
   }
   figure(figure-body, gap: gap, ..args)
